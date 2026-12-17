@@ -1,0 +1,16 @@
+{
+  "name": "@downloader-extension/fixtures",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "fixtures": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "vitest": "5.0.3"
+  }
+}

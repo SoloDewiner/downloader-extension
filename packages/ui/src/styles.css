@@ -1,0 +1,494 @@
+@import "tailwindcss";
+@source "./";
+
+/*
+ * Design tokens — the one source for every extension page (global 1-4-1, design rules §1).
+ * Direction (owner, msg 017, plan 049): taken from the two projects he pointed at — Maktub's
+ * cool blue-grey surfaces and its one solid blue; classmate's depth by surface + hairline,
+ * radius 4 / 8 / 10, the filled field and the white-pill switcher. Flat: no gradient, no
+ * glow on a ground or a fill. (Rejected before it: violet on charcoal, msg 008; Aurora
+ * gradients, msg 016.) Colors are HSL channels so opacity modifiers work (bg-primary/10).
+ * Theme: system by default; [data-theme] forces one. `--primary` is the ONE brand token.
+ * `--edge` is a control's boundary (≥3:1); `--on-fill` is ink on any filled colour;
+ * `--fill-mix` deepens a meaning hue until that ink is legible on it (tabs).
+ */
+:root {
+  --background: 210 20% 98%;
+  --foreground: 215 28% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 28% 17%;
+  --surface-2: 210 20% 96%;
+  --surface-3: 212 18% 91%;
+  --pill: 0 0% 100%;
+  --muted: 210 18% 94%;
+  --muted-foreground: 215 18% 38%;
+  --border: 214 20% 84%;
+  --border-strong: 214 18% 72%;
+  --edge: 214 14% 52%;
+  --input: 210 20% 96%;
+  --ring: 212 88% 46%;
+  --primary: 212 88% 44%;
+  --primary-foreground: 0 0% 100%;
+  --primary-soft: 212 90% 95%;
+  --primary-soft-foreground: 212 80% 32%;
+  --on-fill: 0 0% 100%;
+  --success: 152 56% 32%;
+  --success-foreground: 0 0% 100%;
+  --success-soft: 152 50% 93%;
+  --success-soft-foreground: 152 60% 24%;
+  --warning: 33 90% 40%;
+  --warning-foreground: 0 0% 100%;
+  --warning-soft: 38 92% 92%;
+  --warning-soft-foreground: 30 80% 28%;
+  --info: 199 82% 36%;
+  --info-foreground: 0 0% 100%;
+  --info-soft: 199 85% 93%;
+  --info-soft-foreground: 199 80% 26%;
+  --destructive: 0 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-soft: 0 85% 95%;
+  --destructive-soft-foreground: 0 65% 36%;
+  --kind-file: 199 82% 40%;
+  --kind-stream: 262 62% 52%;
+  --kind-live: 0 72% 48%;
+  --kind-record: 340 58% 46%;
+  --kind-site: 24 80% 42%;
+  --fill-mix: 78%;
+
+  --r: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-chip: 4px;
+  --r-full: 999px;
+  --t-spring: 420ms cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --t-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: 222 24% 9%;
+    --foreground: 210 20% 92%;
+    --card: 222 22% 12%;
+    --card-foreground: 210 20% 92%;
+    --surface-2: 222 20% 15%;
+    --surface-3: 222 19% 19%;
+    --pill: 222 16% 27%;
+    --muted: 222 20% 16%;
+    --muted-foreground: 217 15% 70%;
+    --border: 220 16% 27%;
+    --border-strong: 220 15% 40%;
+    --edge: 220 12% 58%;
+    --input: 222 20% 15.5%;
+    --ring: 212 92% 62%;
+    --primary: 212 92% 62%;
+    --primary-foreground: 222 40% 10%;
+    --primary-soft: 212 50% 19%;
+    --primary-soft-foreground: 212 95% 82%;
+    --on-fill: 222 40% 10%;
+    --success: 152 52% 50%;
+    --success-foreground: 222 40% 10%;
+    --success-soft: 152 40% 15%;
+    --success-soft-foreground: 152 60% 72%;
+    --warning: 33 88% 58%;
+    --warning-foreground: 222 40% 10%;
+    --warning-soft: 33 50% 16%;
+    --warning-soft-foreground: 38 95% 72%;
+    --info: 199 80% 58%;
+    --info-foreground: 222 40% 10%;
+    --info-soft: 199 50% 16%;
+    --info-soft-foreground: 199 90% 76%;
+    --destructive: 0 68% 62%;
+    --destructive-foreground: 222 40% 10%;
+    --destructive-soft: 0 45% 17%;
+    --destructive-soft-foreground: 0 90% 80%;
+    --kind-file: 199 80% 58%;
+    --kind-stream: 262 68% 70%;
+    --kind-live: 0 68% 62%;
+    --kind-record: 340 62% 65%;
+    --kind-site: 28 80% 60%;
+    --fill-mix: 100%;
+    color-scheme: dark;
+  }
+}
+
+/* Forced dark: the same values as the system-dark block. */
+:root[data-theme="dark"] {
+  --background: 222 24% 9%;
+  --foreground: 210 20% 92%;
+  --card: 222 22% 12%;
+  --card-foreground: 210 20% 92%;
+  --surface-2: 222 20% 15%;
+  --surface-3: 222 19% 19%;
+  --pill: 222 16% 27%;
+  --muted: 222 20% 16%;
+  --muted-foreground: 217 15% 70%;
+  --border: 220 16% 27%;
+  --border-strong: 220 15% 40%;
+  --edge: 220 12% 58%;
+  --input: 222 20% 15.5%;
+  --ring: 212 92% 62%;
+  --primary: 212 92% 62%;
+  --primary-foreground: 222 40% 10%;
+  --primary-soft: 212 50% 19%;
+  --primary-soft-foreground: 212 95% 82%;
+  --on-fill: 222 40% 10%;
+  --success: 152 52% 50%;
+  --success-foreground: 222 40% 10%;
+  --success-soft: 152 40% 15%;
+  --success-soft-foreground: 152 60% 72%;
+  --warning: 33 88% 58%;
+  --warning-foreground: 222 40% 10%;
+  --warning-soft: 33 50% 16%;
+  --warning-soft-foreground: 38 95% 72%;
+  --info: 199 80% 58%;
+  --info-foreground: 222 40% 10%;
+  --info-soft: 199 50% 16%;
+  --info-soft-foreground: 199 90% 76%;
+  --destructive: 0 68% 62%;
+  --destructive-foreground: 222 40% 10%;
+  --destructive-soft: 0 45% 17%;
+  --destructive-soft-foreground: 0 90% 80%;
+  --kind-file: 199 80% 58%;
+  --kind-stream: 262 68% 70%;
+  --kind-live: 0 68% 62%;
+  --kind-record: 340 62% 65%;
+  --kind-site: 28 80% 60%;
+  --fill-mix: 100%;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-surface-3: hsl(var(--surface-3));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-border-strong: hsl(var(--border-strong));
+  --color-input: hsl(var(--input));
+  --color-edge: hsl(var(--edge));
+  --color-pill: hsl(var(--pill));
+  --color-on-fill: hsl(var(--on-fill));
+  --color-ring: hsl(var(--ring));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-soft: hsl(var(--primary-soft));
+  --color-primary-soft-foreground: hsl(var(--primary-soft-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-success-soft: hsl(var(--success-soft));
+  --color-success-soft-foreground: hsl(var(--success-soft-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-warning-soft: hsl(var(--warning-soft));
+  --color-warning-soft-foreground: hsl(var(--warning-soft-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-info-soft: hsl(var(--info-soft));
+  --color-info-soft-foreground: hsl(var(--info-soft-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-soft: hsl(var(--destructive-soft));
+  --color-destructive-soft-foreground: hsl(var(--destructive-soft-foreground));
+  --color-kind-file: hsl(var(--kind-file));
+  --color-kind-stream: hsl(var(--kind-stream));
+  --color-kind-live: hsl(var(--kind-live));
+  --color-kind-record: hsl(var(--kind-record));
+  --color-kind-site: hsl(var(--kind-site));
+  --radius-sm: var(--r-chip);
+  --radius-md: var(--r);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--mono);
+}
+
+html {
+  font-size: 13px;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A popup is one fixed frame: its document never scrolls, only the list inside it (plan 051). */
+html:has(.vg-popup),
+html:has(.vg-popup) body {
+  overflow: hidden;
+}
+
+/* The ground is the page colour, flat. */
+.vg-ground {
+  background: hsl(var(--background));
+}
+
+/* What you press: the one solid brand colour. */
+.vg-fill-primary {
+  background: hsl(var(--primary));
+}
+.vg-card {
+  background: hsl(var(--card));
+}
+
+/* Tabs (design 6-8): a faint tint of the item's hue; the active one filled in it and softly
+   glowing. --h is set per item; --fill-mix deepens light-theme hues so the ink stays legible. */
+.vg-tab {
+  background: hsl(var(--h) / 0.08);
+  border-color: hsl(var(--h) / 0.32);
+  color: hsl(var(--foreground));
+}
+.vg-tab[aria-selected="true"] {
+  background: color-mix(in oklab, hsl(var(--h)) var(--fill-mix), black);
+  border-color: transparent;
+  color: hsl(var(--on-fill));
+  box-shadow: 0 6px 16px -6px hsl(var(--h) / 0.6);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+@keyframes vg-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/*
+ * Popup looks (plan 055, owner msg 021: all three, Settings → Appearance → Popup look,
+ * default refined). Sizes and structure only — colours stay the tokens above. One set of
+ * rules keyed by `data-look` on the popup root over the shared components (global 1-4-1);
+ * the first block is common to every look. Unlayered on purpose: it overrides utilities.
+ */
+/* Shared by A, B, C: quiet headings, choices as one bordered group of single-line rows. */
+.vg-popup[data-look] .vg-card h3 {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  color: hsl(var(--foreground));
+}
+.vg-popup[data-look] [data-part="choices"] {
+  gap: 0;
+  border: 1px solid hsl(var(--border-strong));
+  border-radius: var(--r);
+  overflow: hidden;
+  background: hsl(var(--card));
+}
+.vg-popup[data-look] [data-part="choices"] > label {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid hsl(var(--border));
+  background: transparent;
+}
+.vg-popup[data-look] [data-part="choices"] > label:last-of-type {
+  border-bottom: 0;
+}
+.vg-popup[data-look] [data-part="choices"] > label:has(input:checked) {
+  background: hsl(var(--primary-soft));
+  box-shadow: inset 3px 0 0 hsl(var(--primary));
+}
+.vg-popup[data-look] [data-part="choices"] > label > span.min-w-0 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.vg-popup[data-look] [data-part="choices"] > label > span.min-w-0 > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.vg-popup[data-look] [data-part="choices"] > label > span.min-w-0 > span + span {
+  flex-shrink: 0;
+  max-width: 40%;
+}
+.vg-popup[data-look] [data-part="choices"] > button {
+  border-radius: 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.vg-popup[data-look] [data-part="quality-label"] {
+  display: none;
+}
+.vg-popup[data-look] [data-part="head"] {
+  position: relative;
+}
+.vg-popup[data-look] [data-part="batch"] {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 3px;
+  border-radius: 5px;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border-strong));
+  line-height: 0;
+}
+
+/* Refined (default) — today's structure, measured: even quality grid, bigger type, 38 px rows. */
+.vg-popup[data-look="refined"] .vg-card {
+  padding: 14px;
+}
+.vg-popup[data-look="refined"] [data-part="head"] {
+  gap: 12px;
+}
+.vg-popup[data-look="refined"] [data-part="thumb"] {
+  width: 120px;
+  height: 68px;
+}
+.vg-popup[data-look="refined"] [data-part="batch"] {
+  left: 4px;
+  top: 4px;
+}
+.vg-popup[data-look="refined"] [data-part="title"] {
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.vg-popup[data-look="refined"] [data-part="quality-list"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.vg-popup[data-look="refined"] [data-testid="quality"] {
+  width: 100%;
+  height: 44px;
+}
+.vg-popup[data-look="refined"] [data-testid="quality"] > span:first-child {
+  font-size: 13.5px;
+}
+.vg-popup[data-look="refined"] [data-testid="quality"] > span + span {
+  color: hsl(var(--muted-foreground));
+}
+.vg-popup[data-look="refined"] [data-part="actions"] button {
+  height: 38px;
+  font-size: 13px;
+}
+.vg-popup[data-look="refined"] [data-part="choices"] > label {
+  min-height: 38px;
+  padding: 8px 12px;
+}
+.vg-popup[data-look="refined"] [data-part="choices"] > label span {
+  font-size: 13px;
+}
+
+/* Media-first — the picture leads: a wide thumbnail, title under it, qualities as one bar. */
+.vg-popup[data-look="media"] .vg-card {
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+.vg-popup[data-look="media"] .vg-card > *:not([data-part="head"]) {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+.vg-popup[data-look="media"] [data-part="head"] {
+  flex-direction: column;
+  gap: 10px;
+}
+.vg-popup[data-look="media"] [data-part="head"] > div:last-child {
+  padding: 0 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.vg-popup[data-look="media"] [data-part="thumb"] {
+  width: 100%;
+  height: 150px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--border-strong));
+}
+.vg-popup[data-look="media"] [data-part="batch"] {
+  left: 10px;
+  top: 10px;
+}
+.vg-popup[data-look="media"] [data-part="title"] {
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.vg-popup[data-look="media"] [data-part="quality-list"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1px;
+  background: hsl(var(--primary) / 0.3);
+  border: 1px solid hsl(var(--primary) / 0.45);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.vg-popup[data-look="media"] [data-testid="quality"] {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+}
+.vg-popup[data-look="media"] [data-part="actions"] button {
+  height: 42px;
+  font-size: 13.5px;
+}
+.vg-popup[data-look="media"] [data-part="choices"] > label {
+  min-height: 40px;
+  padding: 9px 12px;
+}
+.vg-popup[data-look="media"] [data-part="choices"] > label span {
+  font-size: 13px;
+}
+
+/* Compact — most on screen: small thumbnail, one-line title, qualities as one scrolling line. */
+.vg-popup[data-look="compact"] .vg-card {
+  padding: 10px;
+}
+.vg-popup[data-look="compact"] [data-part="head"] {
+  gap: 10px;
+  align-items: center;
+}
+.vg-popup[data-look="compact"] [data-part="thumb"] {
+  width: 80px;
+  height: 45px;
+}
+.vg-popup[data-look="compact"] [data-part="batch"] {
+  left: 2px;
+  top: 2px;
+}
+.vg-popup[data-look="compact"] [data-part="title"] {
+  font-size: 13px;
+  -webkit-line-clamp: 1;
+}
+.vg-popup[data-look="compact"] [data-part="quality-list"] {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vg-popup[data-look="compact"] [data-testid="quality"] {
+  flex-direction: row;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+}
+.vg-popup[data-look="compact"] [data-testid="quality"] > span + span {
+  margin-top: 0;
+  color: hsl(var(--muted-foreground));
+}
+.vg-popup[data-look="compact"] [data-part="actions"] button {
+  height: 32px;
+}
+.vg-popup[data-look="compact"] [data-part="choices"] > label {
+  min-height: 32px;
+  padding: 5px 10px;
+}

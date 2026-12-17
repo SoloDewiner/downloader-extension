@@ -1,0 +1,28 @@
+{
+  "name": "@downloader-extension/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./classify": "./src/detect/classify.ts",
+    "./event": "./src/download/event.ts",
+    "./segments": "./src/segments/index.ts",
+    "./settings": "./src/settings.ts",
+    "./sites": "./src/sites/index.ts",
+    "./view": "./src/view/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@downloader-extension/fixtures": "workspace:*",
+    "vitest": "5.0.3"
+  },
+  "dependencies": {
+    "@mediabunny/mp3-encoder": "1.61.0",
+    "m3u8-parser": "7.2.0",
+    "mediabunny": "1.61.0",
+    "mpd-parser": "1.4.0"
+  }
+}

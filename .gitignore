@@ -1,0 +1,16 @@
+node_modules/
+.output/
+.wxt/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+*.log
+.env*
+!.env.example
+packages/fixtures/.media/
+
+# Sign-ins — never commit (1-5-9)
+docs/credentials.md

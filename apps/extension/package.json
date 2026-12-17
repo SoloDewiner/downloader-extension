@@ -1,0 +1,37 @@
+{
+  "name": "@downloader-extension/extension",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "wxt build",
+    "postinstall": "wxt prepare",
+    "typecheck": "wxt prepare && tsc -p .",
+    "test": "echo 'extension: unit tests live in packages/*; e2e via pnpm e2e'",
+    "e2e": "wxt build && playwright test",
+    "icons": "node scripts/placeholder-icons.ts"
+  },
+  "dependencies": {
+    "@downloader-extension/core": "workspace:*",
+    "@downloader-extension/ui": "workspace:*",
+    "dashjs": "4.7.4",
+    "dexie": "4.4.6",
+    "googlevideo": "4.1.1",
+    "hls.js": "1.6.15",
+    "preact": "11.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vidplayer": "github:SoloDewiner/vidplayer#v0.6.19"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/chrome": "0.3.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@downloader-extension/fixtures": "workspace:*",
+    "@wxt-dev/module-react": "1.2.2",
+    "tailwindcss": "4.3.3",
+    "wxt": "0.21.4"
+  }
+}

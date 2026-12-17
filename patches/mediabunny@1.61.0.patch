@@ -1,0 +1,14 @@
+diff --git a/dist/modules/src/isobmff/isobmff-muxer.js b/dist/modules/src/isobmff/isobmff-muxer.js
+index 27b23c4f64b49f6c3cef554d617478bb59342444..aa3087ff41d787d73c674d33ec4ac53a976a721e 100644
+--- a/dist/modules/src/isobmff/isobmff-muxer.js
++++ b/dist/modules/src/isobmff/isobmff-muxer.js
+@@ -961,6 +961,9 @@ export class IsobmffMuxer extends Muxer {
+             this.formatOptions.onMdat(data, start);
+         }
+         for (const trackData of tracksInFragment) {
++            // vidgrab patch (plan 024): the mfra/tfra index only reads each fragment's first sample;
++            // keeping the rest grew the heap ~36 MiB per hour of media on long outputs.
++            trackData.currentChunk.samples.length = Math.min(1, trackData.currentChunk.samples.length);
+             trackData.finalizedChunks.push(trackData.currentChunk);
+             this.finalizedChunks.push(trackData.currentChunk);
+             trackData.currentChunk = null;

@@ -1,0 +1,13 @@
+{
+  "extDescription": {
+    "message": "Find and download the videos on any page — files, HLS, DASH and streams.",
+    "description": "Extension description shown on chrome://extensions."
+  },
+  "popupTitle": { "message": "This tab", "description": "Popup page heading." },
+  "managerTitle": { "message": "Downloads", "description": "Download manager page heading." },
+  "optionsTitle": { "message": "Settings", "description": "Options page heading." },
+  "emptyScaffold": {
+    "message": "Nothing here yet — detection arrives in a later build.",
+    "description": "Placeholder body text while pages are scaffolds."
+  }
+}
